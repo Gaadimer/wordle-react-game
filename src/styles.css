@@ -1,0 +1,36 @@
+* { box-sizing: border-box; }
+:root { font-family: Arial, Helvetica, sans-serif; color: #f8fafc; background: #111827; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button { font: inherit; }
+.app { width: min(100%, 520px); margin: 0 auto; padding: 16px 18px 28px; }
+.header { height: 58px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #374151; }
+.header h1 { font-size: 27px; letter-spacing: 5px; margin: 0; font-weight: 800; }
+.header-spacer, .header-note { width: 85px; }
+.header-note { font-size: 9px; color: #9ca3af; text-align: right; letter-spacing: 1px; }
+.subtitle { text-align: center; color: #cbd5e1; font-size: 13px; margin: 17px 0 22px; }
+.board { display: grid; gap: 7px; width: min(100%, 330px); margin: 0 auto; }
+.row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+.tile { height: 56px; border: 2px solid #4b5563; display: grid; place-items: center; font-size: 25px; font-weight: 800; text-transform: uppercase; border-radius: 4px; }
+.tile.filled { border-color: #9ca3af; }
+.tile.active { border-color: #e5e7eb; }
+.correct, .key.correct { background: #538d4e !important; border-color: #538d4e !important; color: white; }
+.present, .key.present { background: #b59f3b !important; border-color: #b59f3b !important; color: white; }
+.absent, .key.absent { background: #3a3a3c !important; border-color: #3a3a3c !important; color: white; }
+.message { min-height: 27px; text-align: center; color: #fbbf24; font-size: 13px; padding-top: 9px; }
+.keyboard { display: grid; gap: 8px; margin: 14px auto 0; width: 100%; }
+.key-row { display: flex; justify-content: center; gap: 5px; }
+.key { height: 52px; flex: 1; max-width: 43px; border: 0; border-radius: 5px; background: #818384; color: white; font-weight: 700; cursor: pointer; padding: 0; }
+.key:active { transform: scale(.96); }
+.key.wide { max-width: 66px; font-size: 10px; }
+.footer { text-align: center; color: #6b7280; font-size: 11px; margin-top: 27px; }
+.modal-backdrop { position: fixed; inset: 0; background: #000a; display: grid; place-items: center; padding: 20px; }
+.modal { background: #1f2937; border: 1px solid #4b5563; border-radius: 12px; padding: 28px; text-align: center; width: min(100%, 330px); box-shadow: 0 18px 60px #0008; }
+.modal h2 { margin-top: 0; }
+.answer { display: block; font-size: 28px; letter-spacing: 5px; margin: 15px 0 22px; }
+.restart { background: #538d4e; color: white; border: 0; border-radius: 6px; padding: 12px 20px; font-weight: 700; cursor: pointer; }
+@media (max-width: 400px) {
+  .app { padding-inline: 10px; }
+  .tile { height: 49px; font-size: 22px; }
+  .key { height: 47px; font-size: 12px; }
+  .key.wide { max-width: 54px; font-size: 9px; }
+}
